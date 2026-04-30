@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_radiology_root"
+              name="Radiologie"
+              sequence="10"
+              web_icon="base,static/description/icon.png"/>
+
+    <!-- Submenu -->
+    <menuitem id="menu_radiology_products_root"
+              name="Produits"
+              parent="menu_radiology_root"
+              sequence="10"/>
+
+    <!-- Action for Radiology Products -->
+    <record id="action_radiology_products" model="ir.actions.act_window">
+        <field name="name">Produits Radiologie</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_radiology', '=', True)]</field>
+        <field name="context">{'default_is_radiology': True, 'search_default_filter_radiology': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre premier produit de radiologie
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu Item for Products -->
+    <menuitem id="menu_radiology_products"
+              name="Produits"
+              parent="menu_radiology_products_root"
+              action="action_radiology_products"
+              sequence="10"/>
+</odoo>
